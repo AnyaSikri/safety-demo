@@ -1,0 +1,421 @@
+{
+  "header_information": {
+    "title": "Header Information",
+    "fields": {
+      "drug_safety_report_number": {
+        "type": "text",
+        "required": true,
+        "description": "Unique identifier for the drug safety report",
+        "extraction_hints": [
+          "report number",
+          "DSR",
+          "case number",
+          "tracking number"
+        ]
+      },
+      "inn_trade_name": {
+        "type": "text",
+        "required": true,
+        "description": "International Nonproprietary Name or trade name of the drug",
+        "extraction_hints": [
+          "drug name",
+          "INN",
+          "trade name",
+          "active ingredient",
+          "substance name"
+        ]
+      },
+      "report_title": {
+        "type": "text",
+        "required": true,
+        "description": "Title of the drug safety report",
+        "extraction_hints": [
+          "title",
+          "subject",
+          "report name"
+        ]
+      },
+      "cutoff_date": {
+        "type": "date",
+        "required": true,
+        "description": "Data cutoff date for this report",
+        "extraction_hints": [
+          "cutoff",
+          "date cutoff",
+          "data cutoff",
+          "period end"
+        ]
+      },
+      "report_date": {
+        "type": "date",
+        "required": false,
+        "description": "Date when the report was generated",
+        "extraction_hints": [
+          "report date",
+          "generation date",
+          "issued date"
+        ]
+      },
+      "author": {
+        "type": "text",
+        "required": false,
+        "description": "Author or responsible person for the report",
+        "extraction_hints": [
+          "author",
+          "prepared by",
+          "responsible person"
+        ]
+      }
+    }
+  },
+  "executive_summary": {
+    "title": "Executive Summary",
+    "fields": {
+      "signal_description": {
+        "type": "long_text",
+        "required": true,
+        "description": "Description of the safety signal or issue being evaluated",
+        "extraction_hints": [
+          "signal",
+          "safety issue",
+          "adverse event",
+          "concern"
+        ]
+      },
+      "assessment_purpose": {
+        "type": "long_text",
+        "required": true,
+        "description": "Purpose and scope of this safety assessment",
+        "extraction_hints": [
+          "purpose",
+          "objective",
+          "aim",
+          "scope"
+        ]
+      },
+      "current_labeling": {
+        "type": "long_text",
+        "required": true,
+        "description": "Currently approved labeling for the safety issue",
+        "extraction_hints": [
+          "labeling",
+          "prescribing information",
+          "package insert",
+          "product information"
+        ]
+      },
+      "regulatory_actions": {
+        "type": "text",
+        "required": false,
+        "description": "Any regulatory actions taken or proposed",
+        "extraction_hints": [
+          "regulatory",
+          "FDA",
+          "EMA",
+          "action",
+          "decision"
+        ]
+      }
+    }
+  },
+  "clinical_data_summary": {
+    "title": "Clinical Data Summary",
+    "fields": {
+      "study_name": {
+        "type": "text",
+        "required": false,
+        "description": "Name or identifier of the clinical study (e.g., AcceleRET-Lung, ARROW)",
+        "extraction_hints": [
+          "study",
+          "protocol",
+          "trial",
+          "NCT number",
+          "AcceleRET-Lung",
+          "ARROW"
+        ]
+      },
+      "study_id": {
+        "type": "text",
+        "required": false,
+        "description": "Study protocol number or identifier (e.g., BO42864, BO42863)",
+        "extraction_hints": [
+          "study ID",
+          "protocol number",
+          "BO",
+          "study identifier"
+        ]
+      },
+      "total_patients": {
+        "type": "integer",
+        "required": false,
+        "description": "Total number of patients in the study or database",
+        "extraction_hints": [
+          "total patients",
+          "number of subjects",
+          "sample size",
+          "N=",
+          "n="
+        ]
+      },
+      "adverse_events_summary": {
+        "type": "long_text",
+        "required": false,
+        "description": "Summary of adverse events observed",
+        "extraction_hints": [
+          "adverse events",
+          "AEs",
+          "safety events",
+          "safety profile"
+        ]
+      },
+      "statistical_results": {
+        "type": "long_text",
+        "required": false,
+        "description": "Key statistical findings and analysis results",
+        "extraction_hints": [
+          "statistics",
+          "p-value",
+          "confidence interval",
+          "odds ratio",
+          "hazard ratio"
+        ]
+      },
+      "time_to_event": {
+        "type": "text",
+        "required": false,
+        "description": "Median or mean time to event in days, weeks, or months",
+        "extraction_hints": [
+          "time to event",
+          "onset time",
+          "median time",
+          "duration"
+        ]
+      },
+      "adverse_events_by_grade": {
+        "type": "table",
+        "required": false,
+        "description": "Distribution of adverse events by severity grade (Grade 1-5)",
+        "extraction_hints": [
+          "Grade 5",
+          "Grade 4",
+          "Grade 3",
+          "severity distribution",
+          "grade distribution"
+        ]
+      },
+      "meddra_coding": {
+        "type": "text",
+        "required": false,
+        "description": "MedDRA Preferred Terms for key adverse events",
+        "extraction_hints": [
+          "MedDRA",
+          "Preferred Term",
+          "PT",
+          "medical coding"
+        ]
+      },
+      "infections_by_meddra_pt": {
+        "type": "table",
+        "required": false,
+        "description": "Distribution of infection AEs by MedDRA Preferred Term",
+        "extraction_hints": [
+          "MedDRA PT",
+          "infection distribution",
+          "by Preferred Term"
+        ]
+      }
+    }
+  },
+  "patient_narratives": {
+    "title": "Patient Narratives",
+    "fields": {
+      "number_of_serious_cases": {
+        "type": "integer",
+        "required": false,
+        "description": "Number of serious adverse event cases",
+        "extraction_hints": [
+          "serious cases",
+          "SAEs",
+          "serious events"
+        ]
+      },
+      "number_of_fatal_cases": {
+        "type": "integer",
+        "required": false,
+        "description": "Number of cases with fatal outcome",
+        "extraction_hints": [
+          "deaths",
+          "fatal",
+          "mortality",
+          "Grade 5"
+        ]
+      },
+      "fatal_infections_count": {
+        "type": "integer",
+        "required": false,
+        "description": "Number of cases with fatal infections",
+        "extraction_hints": [
+          "fatal infections",
+          "Grade 5 infections",
+          "infections leading to death"
+        ]
+      },
+      "life_threatening_infections_count": {
+        "type": "integer",
+        "required": false,
+        "description": "Number of cases with life-threatening infections",
+        "extraction_hints": [
+          "life-threatening infections",
+          "Grade 4 infections"
+        ]
+      },
+      "severe_infections_count": {
+        "type": "integer",
+        "required": false,
+        "description": "Number of cases with Grade 3 infections",
+        "extraction_hints": [
+          "Grade 3 infections",
+          "severe infections"
+        ]
+      },
+      "opportunistic_infections_count": {
+        "type": "integer",
+        "required": false,
+        "description": "Number of opportunistic infection cases",
+        "extraction_hints": [
+          "opportunistic infections",
+          "opportunistic"
+        ]
+      },
+      "key_case_details": {
+        "type": "long_text",
+        "required": false,
+        "description": "Detailed narratives of key cases of interest",
+        "extraction_hints": [
+          "case narratives",
+          "case reports",
+          "patient cases",
+          "clinical course"
+        ]
+      }
+    }
+  },
+  "laboratory_abnormalities": {
+    "title": "Laboratory Abnormalities",
+    "fields": {
+      "neutropenia_events": {
+        "type": "text",
+        "required": false,
+        "description": "Number of neutropenia events observed",
+        "extraction_hints": [
+          "neutropenia",
+          "neutropenia events",
+          "low neutrophil"
+        ]
+      },
+      "lymphopenia_events": {
+        "type": "text",
+        "required": false,
+        "description": "Number of lymphopenia events observed",
+        "extraction_hints": [
+          "lymphopenia",
+          "lymphopenia events",
+          "low lymphocyte"
+        ]
+      },
+      "laboratory_abnormalities_summary": {
+        "type": "long_text",
+        "required": false,
+        "description": "Summary of clinically significant laboratory abnormalities",
+        "extraction_hints": [
+          "laboratory abnormalities",
+          "lab abnormalities",
+          "lab results"
+        ]
+      }
+    }
+  },
+  "risk_assessment": {
+    "title": "Risk Assessment",
+    "fields": {
+      "severity": {
+        "type": "text",
+        "required": true,
+        "description": "Assessed severity level of the risk",
+        "extraction_hints": [
+          "severity",
+          "risk level",
+          "seriousness"
+        ]
+      },
+      "frequency": {
+        "type": "text",
+        "required": true,
+        "description": "Frequency or incidence rate of the event",
+        "extraction_hints": [
+          "frequency",
+          "incidence",
+          "rate",
+          "occurrence"
+        ]
+      },
+      "causality_assessment": {
+        "type": "text",
+        "required": true,
+        "description": "Assessment of causality between drug and event",
+        "extraction_hints": [
+          "causality",
+          "causal relationship",
+          "attribution"
+        ]
+      },
+      "risk_mitigation": {
+        "type": "long_text",
+        "required": false,
+        "description": "Proposed or implemented risk mitigation measures",
+        "extraction_hints": [
+          "mitigation",
+          "prevention",
+          "management",
+          "measures"
+        ]
+      }
+    }
+  },
+  "conclusions": {
+    "title": "Conclusions and Recommendations",
+    "fields": {
+      "overall_assessment": {
+        "type": "long_text",
+        "required": true,
+        "description": "Overall safety assessment and conclusion",
+        "extraction_hints": [
+          "conclusion",
+          "assessment",
+          "summary",
+          "interpretation"
+        ]
+      },
+      "recommendations": {
+        "type": "long_text",
+        "required": true,
+        "description": "Recommendations for regulatory action or labeling changes",
+        "extraction_hints": [
+          "recommendation",
+          "action required",
+          "next steps"
+        ]
+      },
+      "follow_up_required": {
+        "type": "text",
+        "required": false,
+        "description": "Whether additional follow-up or investigation is needed",
+        "extraction_hints": [
+          "follow-up",
+          "additional studies",
+          "further investigation"
+        ]
+      }
+    }
+  }
+}
